@@ -334,7 +334,7 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: 'An unexpected server error occurred.' })
 })
 
-app.listen(port, () => {
+app.listen(port, '0.0.0.0', () => {
   console.log(`Study AI API listening on http://localhost:${port}`)
   if (!firebaseReady) console.warn('Firebase Admin is not configured; protected API routes return 503.')
 })

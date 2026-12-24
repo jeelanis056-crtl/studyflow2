@@ -66,6 +66,12 @@ The current app does not yet include AI response streaming, OCR, cloud PDF stora
 - Use HTTPS, configure Firebase Auth authorized domains, deploy the Firestore rules, and restrict API credentials in the cloud console.
 - The backend exposes `/api/health` for service checks. API routes other than health require a valid Firebase ID token, except for the explicitly opt-in local demo mode.
 
+### Render deployment
+
+The root `render.yaml` defines a free Node.js API service and a free static frontend service from the `main` branch. Render builds each service from its own directory, serves SPA routes through `index.html`, and supplies the frontend API URL from the API service's external URL. The API binds to Render's `PORT` on `0.0.0.0`.
+
+During the initial Blueprint setup, provide the prompted AI, YouTube, Firebase Admin, and Firebase web configuration values directly in Render's environment settings. Do not commit secret values. `VITE_FIREBASE_*` values are included in the public frontend build; Firebase web API keys are client identifiers, not server secrets, and should be restricted in Google Cloud. Firebase Admin credentials are required for authenticated cloud API features. Render's free web service may spin down after 15 minutes without traffic; the first request after idle can take about a minute.
+
 ## Project layout
 
 ```text
